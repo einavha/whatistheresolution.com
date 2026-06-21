@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <base target="_top">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>What Is The Resolution?</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap");
+
+      :root {
+        color-scheme: dark;
+        --display: #ff3b24;
+        --display-glow: rgba(255, 59, 36, 0.55);
+        --panel: #111412;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at center, #28302b 0%, #111412 48%, #070807 100%);
+        color: var(--display);
+        font-family: "Share Tech Mono", "Courier New", monospace;
+      }
+
+      .panel {
+        position: relative;
+        width: min(92vw, 920px);
+        padding: clamp(2rem, 6vw, 4.5rem);
+        text-align: center;
+        background: linear-gradient(145deg, #191d1a, #0c0e0d);
+        border: 1px solid #343a35;
+        border-radius: 18px;
+        box-shadow:
+          0 30px 70px rgba(0, 0, 0, 0.6),
+          inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+
+      .panel::before {
+        content: "";
+        position: absolute;
+        inset: 10px;
+        pointer-events: none;
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        border-radius: 11px;
+      }
+
+      .label {
+        margin: 0 0 1rem;
+        color: #879087;
+        font-size: clamp(0.75rem, 1.5vw, 0.95rem);
+        letter-spacing: 0.38em;
+        text-transform: uppercase;
+      }
+
+      .resolution {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(0.25rem, 1.5vw, 1rem);
+        font-size: clamp(2.6rem, 10vw, 7.5rem);
+        line-height: 0.9;
+        letter-spacing: 0.02em;
+        font-variant-numeric: tabular-nums;
+        text-shadow:
+          0 0 5px var(--display),
+          0 0 18px var(--display-glow),
+          0 0 40px rgba(255, 59, 36, 0.2);
+      }
+
+      .times {
+        font-size: 0.6em;
+        opacity: 0.75;
+      }
+
+      #resName {
+        min-height: 1.4em;
+        margin: 1.6rem 0 0;
+        color: #c7cec8;
+        font-size: clamp(0.8rem, 2vw, 1.1rem);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      @media (max-width: 520px) {
+        .panel {
+          width: calc(100vw - 1.5rem);
+          padding-inline: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="panel" aria-live="polite">
+      <p class="label">Screen resolution</p>
+      <div class="resolution" aria-label="Your available screen resolution">
+        <span id="x">0000</span>
+        <span class="times">×</span>
+        <span id="y">0000</span>
+      </div>
+      <p id="resName">Detecting display…</p>
+    </main>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const resolutions = [
+          { name: "SD · 480p · 4:3", size: "640 × 480" },
+          { name: "HD · 720p · 16:9", size: "1280 × 720" },
+          { name: "Full HD · 1080p · 16:9", size: "1920 × 1080" },
+          { name: "2K Video · 1080p · 1.90:1", size: "2048 × 1080" },
+          { name: "QHD · 1440p · 16:9", size: "2560 × 1440" },
+          { name: "Ultra HD · 4K · 16:9", size: "3840 × 2160" },
+          { name: "Full Ultra HD · 8K · 16:9", size: "7680 × 4320" }
+        ];
+
+        const width = window.screen.availWidth;
+        const height = window.screen.availHeight;
+        const currentSize = `${width} × ${height}`;
+        const match = resolutions.find(({ size }) => size === currentSize);
+
+        document.getElementById("x").textContent = width;
+        document.getElementById("y").textContent = height;
+        document.getElementById("resName").textContent = match?.name || "Custom resolution";
+      });
+    </script>
+  </body>
+</html>
